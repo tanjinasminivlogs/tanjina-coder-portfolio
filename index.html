@@ -159,6 +159,70 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
 .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
 .foot a:hover{color:var(--gold-hover)}
 
+/* VIEWS (Home / Work page) */
+.view{display:none}
+.view.active{display:block}
+.nav-links a.active{color:var(--gold-hover)}
+.kicker{color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* PROJECT CARDS (homepage best 3 + work page) */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.proj-card[hidden]{display:none}
+.proj-visual{position:relative;aspect-ratio:16/10;background:radial-gradient(420px 200px at 20% 0%,rgba(201,164,92,.16),transparent 60%),#101012;border-bottom:1px solid var(--border-color);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;overflow:hidden}
+.proj-visual img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.proj-mono{font-family:'Playfair Display',serif;font-size:1.9rem;line-height:1.1;color:var(--primary-text)}
+.proj-domain{color:var(--gold);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.proj-visual .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--gold);color:#0B0B0D;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.proj-visual .play svg{margin-left:3px}
+a.proj-visual:hover .play{background:var(--gold-hover)}
+.proj-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.pbadge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.pbadge i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.pbadge-live{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.4)}
+.pbadge-demo{background:var(--gold-dim);color:var(--gold-hover);border:1px solid rgba(201,164,92,.4)}
+.pbadge-media{background:#101012;color:#d4d4d8;border:1px solid var(--border-color)}
+.pbadge-media b{color:var(--gold);font-weight:800}
+.proj-body h3{font-size:1.12rem;margin-bottom:8px}
+.proj-body p{color:var(--secondary-text);font-size:.93rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
+.proj-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.proj-note{color:var(--secondary-text);font-size:.88rem;font-weight:600}
+.proj-note a{color:var(--gold);font-weight:800}
+.proj-note a:hover{color:var(--gold-hover)}
+.see-all{margin-top:28px;text-align:center}
+
+/* WORK PAGE */
+.work-hero{padding:54px 0 6px}
+.work-hero h1{font-size:clamp(2.2rem,4.6vw,3.2rem);font-weight:800;letter-spacing:-.03em;margin:12px 0 12px}
+.work-hero h1 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--gold);letter-spacing:0}
+.work-hero p{color:var(--secondary-text);max-width:40rem}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--secondary-text);font-weight:700;font-size:.9rem;margin-bottom:22px}
+.back-link:hover{color:var(--gold-hover)}
+.work-counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+.filter-btn{appearance:none;background:var(--card-bg);border:1px solid var(--border-color);color:var(--secondary-text);font:inherit;font-size:.9rem;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:.2s}
+.filter-btn:hover{border-color:var(--gold);color:var(--primary-text)}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#0B0B0D}
+.work-main{padding-bottom:84px}
+.work-cta{margin-top:44px}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,5,6,.93);display:grid;place-items:center;padding:22px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(1020px,94vw);max-height:80vh;border-radius:12px;border:1px solid var(--border-color)}
+.lightbox-cap{color:var(--secondary-text);font-weight:700;margin-top:14px;text-align:center}
+.lightbox-close{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;background:var(--card-bg);border:1px solid var(--border-color);color:var(--primary-text);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lightbox-close:hover{border-color:var(--gold);color:var(--gold-hover)}
+
+@media (max-width:960px){
+  .proj-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .proj-grid{grid-template-columns:1fr}
+  .work-hero{padding:38px 0 4px}
+}
+
 @media (max-width:960px){
   .nav-links{display:none}
   .menu-btn{display:inline-flex}
@@ -187,14 +251,14 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Tanjina Coder home">
+    <a class="brand" href="#top" data-nav="home" aria-label="Tanjina Coder home">
       <span class="brand-mark">TC</span>
       <span>Tanjina Coder<small>Web Design & Development</small></span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#services">Services</a>
       <a href="#skills">Skills</a>
-      <a href="#work">Work</a>
+      <a href="#work" data-nav="work" id="navWork">Work</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -209,7 +273,7 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
   <div class="mobile-menu" id="mobileMenu">
     <a href="#services">Services</a>
     <a href="#skills">Skills</a>
-    <a href="#work">Work</a>
+    <a href="#work" data-nav="work">Work</a>
     <a href="#process">Process</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
@@ -217,7 +281,7 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
   </div>
 </header>
 
-<main id="top">
+<main id="homeView" class="view active">
 
   <!-- HERO -->
   <div class="hero">
@@ -387,28 +451,46 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
       <div class="sec-head">
         <div class="kicker">Featured work</div>
         <h2>Proof, not promises</h2>
-        <p>A real project, live on the internet right now. Open it, click around, check it on your phone — that's the standard your project gets too.</p>
+        <p>Real projects, live on the internet right now. These are three of the best — my full Work page has every live project, demo, video edit and design in one place.</p>
       </div>
-      <div class="work-card">
-        <div class="work-visual">
-          <div class="book-mock">
-            <span class="live"><i></i> Live &amp; online now</span>
-            <h3>Shadow &amp; Reel Books</h3>
-            <p>A complete multi-page website for a book business — Home, Featured Book, Why Us, About, Review Team and a Free Chapter page, with a working mobile menu.</p>
+      <div class="proj-grid">
+        <article class="proj-card">
+          <div class="proj-visual"><div class="proj-mono">ES Electrics</div><div class="proj-domain">eselectrics.com.au</div></div>
+          <div class="proj-body">
+            <span class="pbadge pbadge-live"><i></i> Live Project</span>
+            <h3>ES Electrics — Electrician &amp; Air Conditioning</h3>
+            <p>Business website for a Melbourne electrical &amp; air-conditioning company — services, special offers and click-to-call contact, built to turn local searches into booked jobs.</p>
+            <div class="proj-tags"><span class="chip">Business Website</span><span class="chip">WordPress</span><span class="chip">Australia</span></div>
+            <div class="proj-actions"><a class="btn btn-gold btn-sm" href="https://eselectrics.com.au/" target="_blank" rel="noopener">Visit Site →</a></div>
           </div>
-        </div>
-        <div class="work-body">
-          <h3>Shadow &amp; Reel Books — Business Website</h3>
-          <p>Designed and built end to end: page structure, layout, responsive design and publishing. The site is hosted live and its full source code is public on GitHub, so you can verify exactly how I work.</p>
-          <div class="tag-row">
-            <span class="chip">Web Design</span><span class="chip">Multi-page Site</span><span class="chip">Fully Responsive</span><span class="chip">Published Live</span>
+        </article>
+        <article class="proj-card">
+          <div class="proj-visual"><div class="proj-mono">Permit Europa</div><div class="proj-domain">permiteuropa.com</div></div>
+          <div class="proj-body">
+            <span class="pbadge pbadge-live"><i></i> Live Project</span>
+            <h3>Permit Europa — Work Permit Consultancy</h3>
+            <p>Website for a Europe work-permit consultancy — "Your Trusted Gateway to European Employment Opportunities" — with services and contact flows designed to win enquiries.</p>
+            <div class="proj-tags"><span class="chip">Consultancy</span><span class="chip">WordPress</span><span class="chip">Elementor</span></div>
+            <div class="proj-actions"><a class="btn btn-gold btn-sm" href="https://www.permiteuropa.com/" target="_blank" rel="noopener">Visit Site →</a></div>
           </div>
-          <div class="work-actions">
-            <a class="btn btn-gold" href="https://shadow-reel-books.netlify.app" target="_blank" rel="noopener">View Live Demo →</a>
-            <a class="btn btn-outline" href="https://github.com/tanjinasminivlogs/shadow-reel-books" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+        <article class="proj-card">
+          <div class="proj-visual"><div class="proj-mono">Shadow &amp; Reel Books</div><div class="proj-domain">shadow-reel-books.netlify.app</div></div>
+          <div class="proj-body">
+            <span class="pbadge pbadge-live"><i></i> Live Project</span>
+            <h3>Shadow &amp; Reel Books — Business Website</h3>
+            <p>A complete multi-page website for a book business — Home, Featured Book, Why Us, About, Review Team and a Free Chapter page, designed and built end to end.</p>
+            <div class="proj-tags"><span class="chip">Web Design</span><span class="chip">Multi-page Site</span><span class="chip">Fully Responsive</span></div>
+            <div class="proj-actions">
+              <a class="btn btn-gold btn-sm" href="#work" data-nav="work">View Live Demo →</a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/tanjinasminivlogs/shadow-reel-books" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-          <p class="work-quote">Don't take my word for it — <span>click and see for yourself.</span></p>
-        </div>
+        </article>
+      </div>
+      <div class="see-all">
+        <a class="btn btn-outline" href="#work" data-nav="work">See All My Work →</a>
+        <p style="color:var(--secondary-text);font-size:.88rem;margin-top:12px">5 live projects · 1 demo store · 7 video edits · 5 graphic designs — all on one page.</p>
       </div>
     </div>
   </section>
@@ -483,6 +565,277 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
 
 </main>
 
+<!-- WORK PAGE -->
+<main id="workView" class="view">
+  <div class="wrap work-hero">
+    <a class="back-link" href="#top" data-nav="home">← Back to Home</a>
+    <div class="kicker">Portfolio</div>
+    <h1>All my work, <em>in one place.</em></h1>
+    <p>Every project type I deliver — live client websites, a demo store, video editing and graphic design — organised so you can check the standard of work before you hire me. Live projects link straight to the real sites.</p>
+    <div class="work-counts">
+      <span class="chip">● 5 Live Projects</span>
+      <span class="chip">● 1 Demo Project</span>
+      <span class="chip">▶ 7 Video Edits</span>
+      <span class="chip">✦ 5 Graphic Designs</span>
+    </div>
+  </div>
+
+  <div class="wrap work-main">
+    <div class="filters" role="group" aria-label="Filter projects by type">
+      <button type="button" class="filter-btn active" data-filter="all">All Work</button>
+      <button type="button" class="filter-btn" data-filter="live">● Live Projects</button>
+      <button type="button" class="filter-btn" data-filter="demo">● Demo Projects</button>
+      <button type="button" class="filter-btn" data-filter="video">▶ Video Editing</button>
+      <button type="button" class="filter-btn" data-filter="graphics">✦ Graphic Design</button>
+    </div>
+
+    <div class="proj-grid" id="workGrid">
+
+      <!-- LIVE PROJECTS -->
+      <article class="proj-card" data-cat="live">
+        <div class="proj-visual"><div class="proj-mono">ES Electrics</div><div class="proj-domain">eselectrics.com.au</div></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-live"><i></i> Live Project</span>
+          <h3>ES Electrics — Electrician &amp; Air Conditioning</h3>
+          <p>Business website for a Melbourne electrical &amp; air-conditioning company — services, special offers and click-to-call contact, built to turn local searches into booked jobs.</p>
+          <div class="proj-tags"><span class="chip">Business Website</span><span class="chip">WordPress</span><span class="chip">Australia</span></div>
+          <div class="proj-actions"><a class="btn btn-gold btn-sm" href="https://eselectrics.com.au/" target="_blank" rel="noopener">Visit Site →</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="live">
+        <div class="proj-visual"><div class="proj-mono">Fatima Zameer</div><div class="proj-domain">fatimazameerdesigner.com</div></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-live"><i></i> Live Project</span>
+          <h3>Fatima Zameer Designer — Portfolio Website</h3>
+          <p>Portfolio website for a graphic designer &amp; AI specialist — her design work, videos and client projects presented in one polished, professional site.</p>
+          <div class="proj-tags"><span class="chip">Portfolio Website</span><span class="chip">Web Design</span></div>
+          <div class="proj-actions"><a class="btn btn-gold btn-sm" href="https://www.fatimazameerdesigner.com/" target="_blank" rel="noopener">Visit Site →</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="live">
+        <div class="proj-visual"><div class="proj-mono">Permit Europa</div><div class="proj-domain">permiteuropa.com</div></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-live"><i></i> Live Project</span>
+          <h3>Permit Europa — Work Permit Consultancy</h3>
+          <p>Website for a Europe work-permit consultancy — "Your Trusted Gateway to European Employment Opportunities" — with services and contact flows designed to win enquiries.</p>
+          <div class="proj-tags"><span class="chip">Consultancy</span><span class="chip">WordPress</span><span class="chip">Elementor</span></div>
+          <div class="proj-actions"><a class="btn btn-gold btn-sm" href="https://www.permiteuropa.com/" target="_blank" rel="noopener">Visit Site →</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="live">
+        <div class="proj-visual"><div class="proj-mono">Wing Apparel</div><div class="proj-domain">wingapparel.com</div></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-live"><i></i> Live Project</span>
+          <h3>Wing Apparel — Manufacturing Website</h3>
+          <p>Website for an apparel manufacturing company, including a manufacturing inquiry form built with Contact Form 7 so buyers can request quotes directly.</p>
+          <div class="proj-tags"><span class="chip">Business Website</span><span class="chip">Contact Form 7</span></div>
+          <div class="proj-actions"><a class="btn btn-gold btn-sm" href="https://www.wingapparel.com/" target="_blank" rel="noopener">Visit Site →</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="live">
+        <div class="proj-visual"><div class="proj-mono">Shadow &amp; Reel Books</div><div class="proj-domain">shadow-reel-books.netlify.app</div></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-live"><i></i> Live Project</span>
+          <h3>Shadow &amp; Reel Books — Business Website</h3>
+          <p>A complete multi-page website for a book business — Home, Featured Book, Why Us, About, Review Team and a Free Chapter page, designed and built end to end. Full source code is public on GitHub.</p>
+          <div class="proj-tags"><span class="chip">Web Design</span><span class="chip">Multi-page Site</span><span class="chip">Fully Responsive</span></div>
+          <div class="proj-actions">
+            <a class="btn btn-gold btn-sm" href="https://shadow-reel-books.netlify.app" target="_blank" rel="noopener">Visit Site →</a>
+            <a class="btn btn-outline btn-sm" href="https://github.com/tanjinasminivlogs/shadow-reel-books" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DEMO PROJECT -->
+      <article class="proj-card" data-cat="demo">
+        <div class="proj-visual"><div class="proj-mono">NovaTech</div><div class="proj-domain">Online Store — Demo</div></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-demo"><i></i> Demo Project</span>
+          <h3>NovaTech — Online Store Demo</h3>
+          <p>A complete sample gadget store built to demonstrate my WooCommerce work: product grid with category filter, live search &amp; sort, quick view, a working cart and a demo checkout with order confirmation. Sample products — no real orders are taken.</p>
+          <div class="proj-tags"><span class="chip">WooCommerce</span><span class="chip">Cart &amp; Checkout</span><span class="chip">Demo Store</span></div>
+          <div class="proj-actions"><span class="proj-note">Want to click through it? <a href="https://wa.me/8801982318831" target="_blank" rel="noopener">Ask me for the demo link →</a></span></div>
+        </div>
+      </article>
+
+      <!-- VIDEO EDITING -->
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://youtube.com/shorts/bCekutwkm5E" target="_blank" rel="noopener" aria-label="Watch on YouTube: The Rain That Destroyed a City">
+          <img class="ph" src="assets/video-yt-1.jpg" alt="Thumbnail of the YouTube Short about rain that destroyed a city" loading="lazy">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>The Rain That Destroyed a City</h3>
+          <p>Animated Islamic-history Short for the Faydah channel — silhouette animation, full-line subtitles and Arabic calligraphy overlays.</p>
+          <div class="proj-tags"><span class="chip">YouTube Shorts</span><span class="chip">Faydah</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://youtube.com/shorts/bCekutwkm5E" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://youtu.be/1c8bacitDBE" target="_blank" rel="noopener" aria-label="Watch on YouTube: Muslim Merchants and the Indian Ocean Trade Empire">
+          <img class="ph" src="assets/video-yt-2.jpg" alt="Thumbnail of the video about Muslim merchants and the Indian Ocean trade network" loading="lazy">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>Muslim Merchants &amp; the Indian Ocean Trade Empire</h3>
+          <p>How Muslim traders connected Malabar, Gujarat and Bengal 1,000 years ago — AI-animated scenes with Bengali voiceover and subtitles.</p>
+          <div class="proj-tags"><span class="chip">YouTube</span><span class="chip">Faydah</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://youtu.be/1c8bacitDBE" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://youtu.be/HtHgojLtCNA" target="_blank" rel="noopener" aria-label="Watch on YouTube: Baghdad 762, the world's greatest trade city">
+          <img class="ph" src="assets/video-yt-3.jpg" alt="Thumbnail of the video about Baghdad, founded in 762, as the world's trade centre" loading="lazy">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>Baghdad 762 — The World's Greatest Trade City</h3>
+          <p>How one city became the centre of world trade — AI-animated scenes with Bengali voiceover and subtitles for the Faydah channel.</p>
+          <div class="proj-tags"><span class="chip">YouTube</span><span class="chip">Faydah</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://youtu.be/HtHgojLtCNA" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://youtu.be/-_bidXNfg0I" target="_blank" rel="noopener" aria-label="Watch on YouTube: Ibn Battuta's 29-year journey around the world">
+          <img class="ph" src="assets/video-yt-4.jpg" alt="Thumbnail of the video about Ibn Battuta's 29-year, 117,000 km journey" loading="lazy">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>Ibn Battuta's 29-Year Journey Around the World</h3>
+          <p>The unbelievable 117,000 km journey of Ibn Battuta — AI-animated scenes with Bengali voiceover and subtitles for the Faydah channel.</p>
+          <div class="proj-tags"><span class="chip">YouTube</span><span class="chip">Faydah</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://youtu.be/-_bidXNfg0I" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://www.facebook.com/share/r/1FWafamALq/" target="_blank" rel="noopener" aria-label="Watch Facebook Reel 1">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>Facebook Reel — Short-form Video Edit</h3>
+          <p>Short-form vertical video editing for Facebook — pacing, captions and visuals cut for mobile viewers.</p>
+          <div class="proj-tags"><span class="chip">Facebook Reel</span><span class="chip">Short-form</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://www.facebook.com/share/r/1FWafamALq/" target="_blank" rel="noopener">Watch on Facebook ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://www.facebook.com/share/r/1A9mxYcdte/" target="_blank" rel="noopener" aria-label="Watch Facebook Reel 2">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>Facebook Reel — Short-form Video Edit</h3>
+          <p>Short-form vertical video editing for Facebook — pacing, captions and visuals cut for mobile viewers.</p>
+          <div class="proj-tags"><span class="chip">Facebook Reel</span><span class="chip">Short-form</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://www.facebook.com/share/r/1A9mxYcdte/" target="_blank" rel="noopener">Watch on Facebook ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="video">
+        <a class="proj-visual" href="https://www.facebook.com/share/r/1KjnSAZ2aP/" target="_blank" rel="noopener" aria-label="Watch Facebook Reel 3">
+          <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>▶</b> Video Editing</span>
+          <h3>Facebook Reel — Short-form Video Edit</h3>
+          <p>Short-form vertical video editing for Facebook — pacing, captions and visuals cut for mobile viewers.</p>
+          <div class="proj-tags"><span class="chip">Facebook Reel</span><span class="chip">Short-form</span></div>
+          <div class="proj-actions"><a class="btn btn-outline btn-sm" href="https://www.facebook.com/share/r/1KjnSAZ2aP/" target="_blank" rel="noopener">Watch on Facebook ↗</a></div>
+        </div>
+      </article>
+
+      <!-- GRAPHIC DESIGN -->
+      <article class="proj-card" data-cat="graphics">
+        <div class="proj-visual"><img class="ph" src="assets/graphic-gavio-banner.jpg" alt="GAVIO smart gadget store banner design" loading="lazy"></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>✦</b> Graphic Design</span>
+          <h3>GAVIO — Smart Gadget Store Banner</h3>
+          <p>Store banner for a gadget shop — product line-up, trust points and a clear shop-now call to action.</p>
+          <div class="proj-tags"><span class="chip">Banner Design</span><span class="chip">E-commerce</span></div>
+          <div class="proj-actions"><button type="button" class="btn btn-outline btn-sm lightbox-btn" data-full="assets/graphic-gavio-banner.jpg" data-cap="GAVIO — Smart Gadget Store Banner">View Full Size</button></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="graphics">
+        <div class="proj-visual"><img class="ph" src="assets/graphic-poedagar-watch.jpg" alt="POEDAGAR 615 luxury watch advertisement poster" loading="lazy"></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>✦</b> Graphic Design</span>
+          <h3>POEDAGAR 615 — Luxury Watch Ad</h3>
+          <p>Product advertisement poster for a luxury watch — feature highlights, premium navy-and-gold styling and a WhatsApp order button.</p>
+          <div class="proj-tags"><span class="chip">Product Ad</span><span class="chip">Poster Design</span></div>
+          <div class="proj-actions"><button type="button" class="btn btn-outline btn-sm lightbox-btn" data-full="assets/graphic-poedagar-watch.jpg" data-cap="POEDAGAR 615 — Luxury Watch Advertisement">View Full Size</button></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="graphics">
+        <div class="proj-visual"><img class="ph" src="assets/graphic-olevs-watch.jpg" alt="OLEVS 9931G quartz watch advertisement poster" loading="lazy"></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>✦</b> Graphic Design</span>
+          <h3>OLEVS 9931G — Quartz Watch Ad</h3>
+          <p>Product advertisement poster for a men's quartz watch — model shot, feature icons and an order-now call to action.</p>
+          <div class="proj-tags"><span class="chip">Product Ad</span><span class="chip">Poster Design</span></div>
+          <div class="proj-actions"><button type="button" class="btn btn-outline btn-sm lightbox-btn" data-full="assets/graphic-olevs-watch.jpg" data-cap="OLEVS 9931G — Quartz Watch Advertisement">View Full Size</button></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="graphics">
+        <div class="proj-visual"><img class="ph" src="assets/graphic-hoco-earbuds.jpg" alt="Hoco EQ34 Plus earbuds advertisement poster" loading="lazy"></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>✦</b> Graphic Design</span>
+          <h3>Hoco EQ34 Plus — Earbuds Ad</h3>
+          <p>Feature-led product poster for ANC wireless earbuds — specs, what's-in-the-box and ordering details in one clean layout.</p>
+          <div class="proj-tags"><span class="chip">Product Ad</span><span class="chip">E-commerce Poster</span></div>
+          <div class="proj-actions"><button type="button" class="btn btn-outline btn-sm lightbox-btn" data-full="assets/graphic-hoco-earbuds.jpg" data-cap="Hoco EQ34 Plus — Earbuds Advertisement">View Full Size</button></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="graphics">
+        <div class="proj-visual"><img class="ph" src="assets/graphic-awei-earbuds.jpg" alt="Awei TWS earbuds special offer poster with 40 percent off" loading="lazy"></div>
+        <div class="proj-body">
+          <span class="pbadge pbadge-media"><b>✦</b> Graphic Design</span>
+          <h3>Awei TWS Earbuds — Offer Poster</h3>
+          <p>Special-offer poster for a gadget store — 40% off price highlight, key features and a strong order-now button.</p>
+          <div class="proj-tags"><span class="chip">Offer Poster</span><span class="chip">E-commerce</span></div>
+          <div class="proj-actions"><button type="button" class="btn btn-outline btn-sm lightbox-btn" data-full="assets/graphic-awei-earbuds.jpg" data-cap="Awei TWS Earbuds — Special Offer Poster">View Full Size</button></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="contact-box work-cta">
+      <h2>Like what you see?<br>Let's build yours next.</h2>
+      <p>Tell me about your project — you'll get an honest assessment, a clear price, and a design you'll approve before anything is built.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px">
+        <a class="btn btn-gold" href="https://www.upwork.com/freelancers/~01509067b026c111f5" target="_blank" rel="noopener">Start Your Project on Upwork</a>
+        <a class="btn btn-outline" href="https://wa.me/8801982318831" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Design preview">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+  <div>
+    <img id="lightboxImg" alt="Graphic design preview, full size">
+    <p class="lightbox-cap" id="lightboxCap"></p>
+  </div>
+</div>
+
 <footer>
   <div class="wrap foot">
     <div><strong style="color:var(--primary-text)">Tanjina Coder</strong> — WordPress &amp; WooCommerce Expert · Elementor &amp; Ecommerce Developer</div>
@@ -504,13 +857,85 @@ footer{border-top:1px solid var(--border-color);padding:34px 0 44px;color:var(--
     btn.setAttribute('aria-expanded',open?'true':'false');
     btn.setAttribute('aria-label',open?'Close menu':'Open menu');
   });
+  function closeMenu(){
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+  }
   menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click',function(){
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded','false');
-    });
+    a.addEventListener('click',closeMenu);
   });
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  /* ---- Home / Work page switching ---- */
+  var homeView=document.getElementById('homeView');
+  var workView=document.getElementById('workView');
+  var navWork=document.getElementById('navWork');
+  function showView(name,anchor){
+    var toWork=(name==='work');
+    homeView.classList.toggle('active',!toWork);
+    workView.classList.toggle('active',toWork);
+    if(navWork){navWork.classList.toggle('active',toWork);}
+    closeMenu();
+    if(anchor){
+      var el=document.getElementById(anchor);
+      if(el){el.scrollIntoView();return;}
+    }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-nav]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      showView(a.getAttribute('data-nav'));
+    });
+  });
+  /* Section links: if the Work page is open, go home first, then scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    if(a.hasAttribute('data-nav')){return;}
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1);
+      if(!id){return;}
+      var el=document.getElementById(id);
+      if(el && workView.classList.contains('active')){
+        e.preventDefault();
+        showView('home',id);
+      }
+    });
+  });
+
+  /* ---- Work page filters ---- */
+  var filterBtns=document.querySelectorAll('.filter-btn');
+  var cards=document.querySelectorAll('#workGrid .proj-card');
+  filterBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      filterBtns.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var f=b.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.hidden=!(f==='all'||c.getAttribute('data-cat')===f);
+      });
+    });
+  });
+
+  /* ---- Graphic design lightbox ---- */
+  var lightbox=document.getElementById('lightbox');
+  var lightboxImg=document.getElementById('lightboxImg');
+  var lightboxCap=document.getElementById('lightboxCap');
+  function closeLightbox(){
+    lightbox.hidden=true;
+    lightboxImg.removeAttribute('src');
+    document.body.style.overflow='';
+  }
+  document.querySelectorAll('.lightbox-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      lightboxImg.src=b.getAttribute('data-full');
+      lightboxCap.textContent=b.getAttribute('data-cap')||'';
+      lightbox.hidden=false;
+      document.body.style.overflow='hidden';
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+  lightbox.addEventListener('click',function(e){if(e.target===lightbox){closeLightbox();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lightbox.hidden){closeLightbox();}});
 })();
 </script>
 </body>
